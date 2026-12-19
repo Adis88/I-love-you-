@@ -28,6 +28,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #intro h1{font:italic 400 clamp(48px,14vw,100px)/1.1 'Cormorant Garamond',serif;margin:.1em 0}
 #intro p{color:var(--dim);font-size:21px;margin:0 0 1.8em}
 #go{background:none;border:1px solid #e58aa5;color:#f4dfe6;padding:12px 44px;border-radius:30px;font:20px 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+
+#musicToggle{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;background:#090307bb;border:1px solid #6f4052;color:var(--fg);border-radius:20px;padding:8px 14px;font:12px ui-monospace,monospace;letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(8px)}
 </style></head><body>
 <audio id="bgMusic" src="Massive%20Attack%20-%20Angel%20(Lyrics).mp3" preload="auto" loop></audio>
 <canvas id="c"></canvas><div class="vg"></div>
