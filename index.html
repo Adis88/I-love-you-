@@ -139,38 +139,33 @@ cvs.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!free())return;to
  if(P.size==2){const[p,q]=[...P.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pd)dist=zc(dist*pd/d);pd=d;}});
 cvs.addEventListener('wheel',e=>{if(!free())return;e.preventDefault();touched=true;dist=zc(dist*Math.exp(e.deltaY*.0015))},{passive:false});
 const bgMusic=$('bgMusic'),musicToggle=$('musicToggle');
-bgMusic.volume=0;
-let musicFadeFrame=0;
-function fadeMusicTo(target){
- cancelAnimationFrame(musicFadeFrame);
- const from=bgMusic.volume,start=performance.now(),duration=2600;
- function step(now){
-  const p=Math.min(1,(now-start)/duration);
-  bgMusic.volume=Math.max(0,Math.min(1,from+(target-from)*p));
-  if(p<1)musicFadeFrame=requestAnimationFrame(step);
- }
- musicFadeFrame=requestAnimationFrame(step);
-}
+bgMusic.volume=0.8;
 function updateMusicButton(){
- const playing=!bgMusic.paused;
- musicToggle.textContent=playing?'♫ music on':'♫ music off';
+ const playing=!bgMusic.paused&&!bgMusic.ended;
+ musicToggle.textContent=playing?'♫ music on':'♫ tap for music';
  musicToggle.setAttribute('aria-label',playing?'Pause background music':'Play background music');
 }
-musicToggle.onclick=async()=>{
- if(bgMusic.paused){
-  try{bgMusic.volume=0;await bgMusic.play();fadeMusicTo(.72)}catch(e){}
- }else{
-  fadeMusicTo(0);
-  setTimeout(()=>bgMusic.pause(),2700);
+async function startMusic(){
+ try{
+  bgMusic.volume=0.8;
+  await bgMusic.play();
+  updateMusicButton();
+ }catch(e){
+  musicToggle.textContent='♫ tap for music';
  }
- updateMusicButton();
+}
+musicToggle.onclick=async()=>{
+ if(bgMusic.paused||bgMusic.ended){await startMusic();}
+ else{bgMusic.pause();updateMusicButton();}
 };
 bgMusic.addEventListener('play',updateMusicButton);
 bgMusic.addEventListener('pause',updateMusicButton);
+bgMusic.addEventListener('ended',updateMusicButton);
+bgMusic.addEventListener('error',()=>{musicToggle.textContent='♫ audio unavailable';});
 $('re').onclick=()=>{t0=performance.now();yaw=0;pitch=0;dist=6.4;touched=false};
 $('go').onclick=async()=>{
  started=true;t0=performance.now();$('intro').classList.add('off');
- try{bgMusic.volume=0;await bgMusic.play();fadeMusicTo(.72)}catch(e){musicToggle.textContent='♫ tap for music'}
+ await startMusic()
 };
 requestAnimationFrame(frame);
 </script></body></html>
