@@ -1,7 +1,1000 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09060b"><meta name="description" content="A rose made from thousands of ways to say I love you."><title>Language of Love — A rose in every language</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css"></head>
-<body><header><a class="wordmark" href="#home">LANGUAGE <i>OF</i> LOVE</a><nav><a href="#words">The words</a><a href="#share">Share the rose</a></nav></header>
-<main><section class="hero" id="home"><div class="intro"><p class="eyebrow">A thousand tongues. One feeling.</p><h1>Love is a<br><em>universal</em><br>language.</h1><p class="lead">A rose shaped from declarations of love gathered from around the world. Every petal says it differently. Every petal means the same.</p><div class="numbers"><div><b>22,186</b><span>love notes</span></div><div><b>117</b><span>languages</span></div><div><b>∞</b><span>ways to feel</span></div></div><div class="hero-actions"><a class="button" href="#words">Discover the words</a><a class="button outline" href="#share">Share the rose ↗</a></div></div><div class="rose-wrap"><canvas id="rose" aria-label="Three dimensional rotating rose made of love phrases"></canvas><div class="loading" id="loading">Growing something beautiful…</div><div class="hint">Drag to rotate · Touch to explore</div></div><div class="scroll">SCROLL TO FEEL THE LOVE <span>↓</span></div></section>
-<section class="words section" id="words"><p class="eyebrow center">Different words · same heartbeat</p><h2>Love, in every language.</h2><p class="section-lead">Across borders, alphabets and oceans, the words change. The feeling does not.</p><div class="phrase-grid" id="phraseGrid"></div><p class="small-note">A small selection from the rose. The full collection is woven into its petals.</p></section>
-<section class="share section" id="share"><p class="eyebrow center">A little thing worth sharing</p><h2>Send someone a rose.</h2><p class="section-lead">Save this floral QR card, print it, or send it to someone who should know how loved they are.</p><div class="qr-card"><div class="qr-copy"><span class="ornament">✿</span><h3>Keep a little<br>love close.</h3><p>Scan the code to open the Language of Love rose. A tiny doorway to something beautiful.</p><div class="qr-buttons"><button class="button" id="downloadQR">Download rose QR</button><button class="button outline" id="copyLink">Copy website link</button></div><p class="status" id="qrStatus" aria-live="polite"></p></div><div class="qr-paper"><div id="qrcode"></div><span>LANGUAGE OF LOVE</span></div></div></section></main><footer>Made of words <span>♥</span> held together by love</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script type="module" src="./script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary my penguin</title>
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #050103;
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      color: #f3e4e6;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Deep midnight velvet radial backdrop */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(136, 19, 55, 0.25) 0%, rgba(69, 10, 20, 0.14) 30%, rgba(12, 4, 8, 0.65) 62%, rgba(4, 1, 3, 1) 92%),
+        radial-gradient(circle at 50% 88%, rgba(12, 34, 26, 0.16) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle melancholic radial vignette */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, transparent 44%, rgba(2, 0, 2, 0.78) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Borderless, poetic anniversary dedication overlay */
+    .message-overlay {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 6vh;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1), transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .message-overlay.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quote-text {
+      font-size: clamp(1.12rem, 2.2vw, 1.5rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.58;
+      letter-spacing: 0.03em;
+      color: rgba(248, 232, 235, 0.92);
+      text-shadow:
+        0 2px 18px rgba(0, 0, 0, 0.92),
+        0 0 28px rgba(159, 18, 57, 0.42);
+    }
+
+    .divider {
+      width: 5.8rem;
+      height: 1px;
+      margin: 1rem auto;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 138, 0.72), rgba(190, 18, 60, 0.6), transparent);
+      box-shadow: 0 0 14px rgba(212, 175, 138, 0.3);
+    }
+
+    .anniversary-line {
+      font-size: clamp(1.55rem, 3.1vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: 0.045em;
+      color: #f7e3d4;
+      text-shadow:
+        0 2px 24px rgba(0, 0, 0, 0.96),
+        0 0 24px rgba(225, 174, 150, 0.45),
+        0 0 48px rgba(159, 18, 57, 0.34);
+    }
+
+
+    /* Added site shell: the supplied Three.js rose and its scene code remain untouched. */
+    html { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth; }
+    body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+    #canvas-container { position: fixed; inset: 0; }
+    .vignette { position: fixed; }
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 8; display: flex; align-items: center;
+      justify-content: space-between; padding: 22px clamp(20px, 5vw, 76px);
+      background: linear-gradient(180deg, rgba(5,1,3,.84), rgba(5,1,3,0));
+      backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+    }
+    .site-brand { color: #f7e3eb; text-decoration: none; font: 500 11px Inter, sans-serif;
+      letter-spacing: .24em; text-transform: uppercase; }
+    .site-brand span { color: #d98da8; }
+    .site-nav { display: flex; gap: clamp(14px, 3vw, 34px); }
+    .site-nav a { color: rgba(248,226,235,.78); text-decoration: none; font: 500 9px Inter,sans-serif;
+      letter-spacing: .16em; text-transform: uppercase; transition: color .2s; }
+    .site-nav a:hover { color: #f3b7cb; }
+    .hero-intro { position: relative; z-index: 4; min-height: 100svh; display: flex; align-items: flex-start;
+      padding: clamp(120px, 19vh, 190px) clamp(22px, 7vw, 110px) 170px; pointer-events: none; }
+    .hero-copy { max-width: 390px; padding: 20px 24px 24px; border-left: 1px solid rgba(218,150,174,.48);
+      background: linear-gradient(90deg, rgba(5,1,3,.56), rgba(5,1,3,.16), transparent); }
+    .hero-kicker { color: #d8a1b3; font: 500 9px Inter,sans-serif; letter-spacing: .27em; text-transform: uppercase; margin: 0 0 20px; }
+    .hero-title { color: #f7e4e9; font: 400 clamp(46px, 6vw, 82px)/.91 'Cormorant Garamond', Georgia,serif;
+      letter-spacing: -.035em; margin: 0 0 18px; text-shadow: 0 5px 30px #000; }
+    .hero-title em { color: #e6a1b8; font-weight: 400; }
+    .hero-description { max-width: 340px; color: rgba(246,224,232,.8); font: 400 16px/1.65 'Cormorant Garamond',Georgia,serif;
+      text-shadow: 0 2px 14px #000; margin: 0 0 23px; }
+    .hero-link { display: inline-flex; align-items: center; gap: 12px; color: #f5dce5; text-decoration: none;
+      font: 500 9px Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid #bd718d;
+      padding: 0 0 8px; pointer-events: auto; }
+    .hero-link span { color: #df9db3; font-size: 15px; }
+    .message-overlay { z-index: 6; transition: opacity 1s ease, transform 1s ease; }
+    .message-overlay.scrolled-away { opacity: 0 !important; transform: translateY(14px); }
+    .content-section { position: relative; z-index: 4; padding: 105px clamp(22px, 7vw, 110px) 115px;
+      background: linear-gradient(180deg, rgba(5,1,3,.78), rgba(12,3,8,.91)); border-top: 1px solid rgba(224,160,181,.12); }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+    .section-kicker { text-align: center; color: #d8a1b3; font: 500 9px Inter,sans-serif; letter-spacing: .28em;
+      text-transform: uppercase; margin: 0 0 16px; }
+    .section-title { color: #f5e1e8; text-align: center; font: 400 clamp(40px, 5vw, 64px)/1 'Cormorant Garamond',Georgia,serif;
+      margin: 0 0 14px; }
+    .section-lead { max-width: 590px; margin: 0 auto 42px; text-align: center; color: rgba(235,211,221,.74);
+      font: 400 17px/1.6 'Cormorant Garamond',Georgia,serif; }
+    .phrase-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+    .phrase-card { min-height: 88px; padding: 17px 18px; border: 1px solid rgba(190,112,142,.23);
+      background: linear-gradient(145deg,rgba(255,235,243,.07),rgba(255,235,243,.018));
+      transition: transform .22s,border-color .22s,background .22s; }
+    .phrase-card:hover { transform: translateY(-3px); border-color: rgba(230,160,185,.65); background: rgba(255,235,243,.09); }
+    .phrase-card strong { display: block; color: #f1c6d5; font: 500 21px 'Cormorant Garamond',Georgia,serif; margin-bottom: 5px; }
+    .phrase-card span { color: rgba(221,190,204,.65); font: 500 8px Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .section-footnote { text-align: center; color: rgba(221,190,204,.58); font: italic 14px 'Cormorant Garamond',Georgia,serif; margin: 26px 0 0; }
+    .share-section { padding-top: 92px; padding-bottom: 130px; }
+    .share-card { max-width: 790px; margin: 0 auto; padding: clamp(24px,5vw,48px); display: grid;
+      grid-template-columns: 1fr 240px; align-items: center; gap: 34px; position: relative; overflow: hidden;
+      border: 1px solid rgba(213,150,174,.42); background: linear-gradient(135deg,rgba(47,15,29,.92),rgba(12,4,9,.94));
+      box-shadow: 0 25px 90px rgba(0,0,0,.24); }
+    .share-card:before { content: '❀'; position: absolute; top: -50px; left: -12px; color: rgba(221,143,169,.1); font-size: 140px; }
+    .share-copy { position: relative; z-index: 1; }
+    .share-ornament { color: #d99ab1; font-size: 24px; }
+    .share-title { color: #f7e5eb; font: 400 42px/.98 'Cormorant Garamond',Georgia,serif; margin: 12px 0; }
+    .share-text { color: rgba(235,211,221,.78); font: 400 17px/1.55 'Cormorant Garamond',Georgia,serif; max-width: 360px; }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .rose-button { border: 1px solid #c17b98; background: linear-gradient(135deg,#bd6e8d,#873b5c); color: white;
+      padding: 13px 17px; font: 500 8px Inter,sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
+      transition: transform .2s,box-shadow .2s; }
+    .rose-button.secondary { background: rgba(255,255,255,.035); border-color: rgba(206,147,168,.45); color: #f1dce4; }
+    .rose-button:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(210,107,148,.22); }
+    .share-status { min-height: 18px; color: #e8b6c8; font: 11px Inter,sans-serif; margin-top: 10px; overflow-wrap: anywhere; }
+    .qr-paper { position: relative; z-index: 1; padding: 14px; background: #fff9fb; text-align: center; box-shadow: 0 0 36px rgba(210,107,148,.19); }
+    .qr-paper:before { content: '✿'; position: absolute; right: -12px; top: -20px; color: #c97b99; font-size: 25px; }
+    #qrcode { width: 210px; height: 210px; margin: 0 auto; display: grid; place-items: center; }
+    #qrcode canvas, #qrcode img { display: block; width: 100% !important; height: 100% !important; }
+    .qr-caption { color: #704458; font: 500 8px Inter,sans-serif; letter-spacing: .2em; padding-top: 10px; }
+    .site-footer { position: relative; z-index: 4; text-align: center; padding: 25px 16px; color: rgba(222,190,203,.55);
+      background: rgba(5,1,3,.94); border-top: 1px solid rgba(255,255,255,.07); font: 500 8px Inter,sans-serif;
+      letter-spacing: .2em; text-transform: uppercase; }
+    .site-footer span { color: #d98da8; margin: 0 8px; }
+    @media(max-width:850px) {
+      .hero-intro { align-items: flex-start; padding-top: 112px; padding-bottom: 190px; }
+      .hero-copy { max-width: 330px; padding: 15px 18px 18px; }
+      .phrase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .share-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .share-text { margin-left: auto; margin-right: auto; }
+      .share-actions { justify-content: center; }
+    }
+    @media(max-width:520px) {
+      .site-header { padding: 17px 17px; }
+      .site-brand { font-size: 9px; letter-spacing: .16em; }
+      .site-nav { gap: 13px; }
+      .site-nav a { font-size: 7px; letter-spacing: .1em; }
+      .hero-intro { min-height: 100svh; padding: 100px 18px 190px; }
+      .hero-copy { max-width: 290px; background: linear-gradient(90deg,rgba(5,1,3,.66),rgba(5,1,3,.18),transparent); }
+      .hero-title { font-size: clamp(44px,13vw,60px); }
+      .hero-description { font-size: 14px; max-width: 265px; }
+      .message-overlay { bottom: 3.5vh; }
+      .quote-text { font-size: 1rem; }
+      .anniversary-line { font-size: clamp(1.3rem,6vw,1.8rem); }
+      .content-section { padding: 78px 18px 86px; }
+      .phrase-card { padding: 13px 11px; min-height: 78px; }
+      .phrase-card strong { font-size: 18px; }
+      .share-title { font-size: 37px; }
+      #qrcode { width: 190px; height: 190px; }
+      .qr-paper { width: 220px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*:before,*:after { transition-duration: .01ms !important; } }
+
+  </style>
+
+  <!-- ES Module Import Map for Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div id="canvas-container"></div>
+  <div class="vignette"></div>
+
+  <div id="message-overlay" class="message-overlay">
+    <p class="quote-text">
+      “Love has no language,<br />
+      yet every language knows how to express it.”
+    </p>
+    <div class="divider"></div>
+    <p class="anniversary-line">
+      Happy Anniversary my penguin
+    </p>
+  </div>
+
+  <header class="site-header">
+    <a class="site-brand" href="#home">LANGUAGE <span>OF</span> LOVE</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#words">The words</a>
+      <a href="#share">Share the rose</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-intro" id="home" aria-label="Introduction">
+      <div class="hero-copy">
+        <p class="hero-kicker">A thousand tongues. One feeling.</p>
+        <h1 class="hero-title">Love is a<br><em>universal</em><br>language.</h1>
+        <p class="hero-description">A rose shaped from declarations of love gathered from around the world. Every petal says it differently. Every petal means the same.</p>
+        <a class="hero-link" href="#words">Discover the words <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="content-section" id="words">
+      <div class="section-inner">
+        <p class="section-kicker">Different words · same heartbeat</p>
+        <h2 class="section-title">Love, in every language.</h2>
+        <p class="section-lead">Across borders, alphabets and oceans, the words change. The feeling does not. These are some of the words woven into the rose above.</p>
+        <div class="phrase-grid" id="phraseGrid" aria-live="polite"></div>
+        <p class="section-footnote">The full collection lives inside every petal of the rose.</p>
+      </div>
+    </section>
+
+    <section class="content-section share-section" id="share">
+      <div class="section-inner">
+        <p class="section-kicker">A little thing worth sharing</p>
+        <h2 class="section-title">Send someone a rose.</h2>
+        <p class="section-lead">Save this floral QR card, print it, or send it to someone who should know how loved they are.</p>
+        <div class="share-card">
+          <div class="share-copy">
+            <span class="share-ornament">✿</span>
+            <h3 class="share-title">Keep a little<br>love close.</h3>
+            <p class="share-text">Scan the code to open this rose and its little message. A tiny doorway to something beautiful.</p>
+            <div class="share-actions">
+              <button class="rose-button" id="downloadQR" type="button">Download rose QR</button>
+              <button class="rose-button secondary" id="copyLink" type="button">Copy website link</button>
+            </div>
+            <p class="share-status" id="qrStatus" aria-live="polite"></p>
+          </div>
+          <div class="qr-paper">
+            <div id="qrcode" aria-label="QR code linking to this website"></div>
+            <div class="qr-caption">LANGUAGE OF LOVE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">Made of words <span>♥</span> held together by love</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /**
+     * =========================================================================
+     * 1. MULTILINGUAL "I LOVE YOU" DATASET (110 Languages)
+     * =========================================================================
+     */
+    const LANGUAGES = [
+      { lang: "English", text: "I love you" },
+      { lang: "Spanish", text: "Te amo" },
+      { lang: "French", text: "Je t'aime" },
+      { lang: "German", text: "Ich liebe dich" },
+      { lang: "Italian", text: "Ti amo" },
+      { lang: "Portuguese", text: "Eu te amo" },
+      { lang: "Croatian", text: "Volim te" },
+      { lang: "Serbian", text: "Volim te" },
+      { lang: "Bosnian", text: "Volim te" },
+      { lang: "Slovenian", text: "Ljubim te" },
+      { lang: "Russian", text: "Я тебя люблю" },
+      { lang: "Ukrainian", text: "Я тебе кохаю" },
+      { lang: "Polish", text: "Kocham cię" },
+      { lang: "Czech", text: "Miluji tě" },
+      { lang: "Slovak", text: "Ľúbim ťa" },
+      { lang: "Bulgarian", text: "Обичам те" },
+      { lang: "Macedonian", text: "Те сакам" },
+      { lang: "Greek", text: "Σ' αγαπώ" },
+      { lang: "Turkish", text: "Seni seviyorum" },
+      { lang: "Dutch", text: "Ik hou van jou" },
+      { lang: "Swedish", text: "Jag älskar dig" },
+      { lang: "Norwegian", text: "Jeg elsker deg" },
+      { lang: "Danish", text: "Jeg elsker dig" },
+      { lang: "Finnish", text: "Minä rakastan sinua" },
+      { lang: "Icelandic", text: "Ég elska þig" },
+      { lang: "Hungarian", text: "Szeretlek" },
+      { lang: "Romanian", text: "Te iubesc" },
+      { lang: "Albanian", text: "Të dua" },
+      { lang: "Lithuanian", text: "Aš tave myliu" },
+      { lang: "Latvian", text: "Es tevi mīlu" },
+      { lang: "Estonian", text: "Ma armastan sind" },
+      { lang: "Irish", text: "Gráim thú" },
+      { lang: "Welsh", text: "Rwy'n dy garu di" },
+      { lang: "Scottish Gaelic", text: "Tha gaol agam ort" },
+      { lang: "Basque", text: "Maite zaitut" },
+      { lang: "Catalan", text: "T'estimo" },
+      { lang: "Galician", text: "Quérote" },
+      { lang: "Maltese", text: "Inħobbok" },
+      { lang: "Arabic", text: "أحبك" },
+      { lang: "Hebrew", text: "אני אוהב אותך" },
+      { lang: "Persian", text: "دوستت دارم" },
+      { lang: "Urdu", text: "میں تم سے پیار کرتا ہوں" },
+      { lang: "Hindi", text: "मैं तुमसे प्यार करता हूँ" },
+      { lang: "Bengali", text: "আমি তোমায় ভালোবাসি" },
+      { lang: "Punjabi", text: "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ" },
+      { lang: "Gujarati", text: "હું તને પ્રેમ કરું છું" },
+      { lang: "Marathi", text: "मी तुझ्यावर प्रेम करतो" },
+      { lang: "Tamil", text: "நான் உன்னை காதலிக்கிறேன்" },
+      { lang: "Telugu", text: "నేను నిన్ను ప్రేమిస్తున్నాను" },
+      { lang: "Kannada", text: "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ" },
+      { lang: "Malayalam", text: "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു" },
+      { lang: "Nepali", text: "म तिमीलाई माया गर्छु" },
+      { lang: "Sinhala", text: "මම ඔයාට ආදරෙයි" },
+      { lang: "Japanese", text: "愛してる" },
+      { lang: "Korean", text: "사랑해" },
+      { lang: "Chinese (Mandarin)", text: "我爱你" },
+      { lang: "Cantonese", text: "我愛你" },
+      { lang: "Vietnamese", text: "Anh yêu em" },
+      { lang: "Thai", text: "ฉันรักคุณ" },
+      { lang: "Indonesian", text: "Aku cinta kamu" },
+      { lang: "Malay", text: "Saya cinta padamu" },
+      { lang: "Filipino", text: "Mahal kita" },
+      { lang: "Cebuano", text: "Gihigugma tika" },
+      { lang: "Javanese", text: "Aku tresna marang kowe" },
+      { lang: "Sundanese", text: "Abdi bogoh ka anjeun" },
+      { lang: "Burmese", text: "မင်းကိုချစ်တယ်" },
+      { lang: "Khmer", text: "ខ្ញុំស្រឡាញ់អ្នក" },
+      { lang: "Lao", text: "ຂ້ອຍຮັກເຈົ້າ" },
+      { lang: "Mongolian", text: "Би чамд хайртай" },
+      { lang: "Kazakh", text: "Мен сені сүйемін" },
+      { lang: "Uzbek", text: "Men seni sevaman" },
+      { lang: "Georgian", text: "მიყვარხარ" },
+      { lang: "Armenian", text: "Ես քեզ սիրում եմ" },
+      { lang: "Azerbaijani", text: "Səni sevirəm" },
+      { lang: "Belarusian", text: "Я цябе кахаю" },
+      { lang: "Swahili", text: "Nakupenda" },
+      { lang: "Zulu", text: "Ngiyakuthanda" },
+      { lang: "Xhosa", text: "Ndiyakuthanda" },
+      { lang: "Afrikaans", text: "Ek het jou lief" },
+      { lang: "Amharic", text: "አፈቅርሃለሁ" },
+      { lang: "Hausa", text: "Ina son ka" },
+      { lang: "Yoruba", text: "Mo nifẹ rẹ" },
+      { lang: "Igbo", text: "A hụrụ m gị n'anya" },
+      { lang: "Somali", text: "Waan ku jeclahay" },
+      { lang: "Malagasy", text: "Tiako ianao" },
+      { lang: "Shona", text: "Ndinokuda" },
+      { lang: "Esperanto", text: "Mi amas vin" },
+      { lang: "Latin", text: "Te amo" },
+      { lang: "Sanskrit", text: "अहं त्वां स्निह्यामि" },
+      { lang: "Hawaiian", text: "Aloha au iā 'oe" },
+      { lang: "Maori", text: "Kei te aroha au ki a koe" },
+      { lang: "Samoan", text: "Ou te alofa ia te oe" },
+      { lang: "Tahitian", text: "Ua here vau ia oe" },
+      { lang: "Fijian", text: "Au domoni iko" },
+      { lang: "Luxembourgish", text: "Ech hunn dech gär" },
+      { lang: "Frisian", text: "Ik hâld fan dy" },
+      { lang: "Faroese", text: "Eg elski teg" },
+      { lang: "Corsican", text: "Ti tengu caru" },
+      { lang: "Occitan", text: "T'aimi" },
+      { lang: "Breton", text: "Da garout a ran" },
+      { lang: "Guarani", text: "Rohayhu" },
+      { lang: "Quechua", text: "Kuyayki" },
+      { lang: "Kurdish", text: "Ez te hez dikim" },
+      { lang: "Pashto", text: "زه تا سره مینه لرم" },
+      { lang: "Tajik", text: "Ман туро дӯст медорам" },
+      { lang: "Kyrgyz", text: "Мен сени сүйөм" },
+      { lang: "Tatar", text: "Мин сине яратам" },
+      { lang: "Romansh", text: "Jau t'am" },
+      { lang: "Yiddish", text: "איך האב דיך ליב" },
+      { lang: "My Penguin", text: "my penguin" }
+    ];
+
+    // Reduced to 3,200 well-spaced instances for generous breathing room and effortless legibility
+    const TOTAL_INSTANCES = 3200;
+    const GROUND_Y = -10.8;
+
+    /**
+     * =========================================================================
+     * 2. HIGH-RESOLUTION CANVAS TEXTURE ATLAS (512x128 per cell, bold & crisp)
+     * =========================================================================
+     */
+    function createTextAtlas(phrases) {
+      const cols = 10;
+      const rows = Math.ceil(phrases.length / cols);
+      const cellW = 512;
+      const cellH = 128;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = cols * cellW;
+      canvas.height = rows * cellH;
+      const ctx = canvas.getContext('2d');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      phrases.forEach((entry, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const cx = col * cellW + cellW * 0.5;
+        const cy = row * cellH + cellH * 0.5;
+
+        const text = entry.text;
+        const fontSize = text.length > 20 ? 48 : text.length > 14 ? 58 : 68;
+        ctx.font = `700 ${fontSize}px "Inter", "Cormorant Garamond", sans-serif`;
+
+        // Strong dark contrast outline/halo behind letters so every phrase pops sharply
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = 'rgba(10, 1, 5, 0.92)';
+        ctx.strokeText(text, cx, cy, cellW - 28);
+
+        // Warm subtle glow + crisp bright fill
+        ctx.shadowColor = 'rgba(255, 224, 214, 0.55)';
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#fff8f6';
+        ctx.fillText(text, cx, cy, cellW - 28);
+      });
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      texture.generateMipmaps = true;
+      // Keep flipY = false so UV row 0 is at the top of the canvas (matches gl_PointCoord.y = 0 at top)
+      texture.flipY = false;
+      texture.needsUpdate = true;
+
+      return { texture, cols, rows, count: phrases.length };
+    }
+
+    function createSoftRadialTexture(innerColor, midColor, outerColor) {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      g.addColorStop(0, innerColor);
+      g.addColorStop(0.4, midColor);
+      g.addColorStop(1, outerColor);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, size, size);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function createMistTexture() {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+      for (let i = 0; i < 6; i++) {
+        const rx = size * (0.3 + Math.random() * 0.4);
+        const ry = size * (0.3 + Math.random() * 0.4);
+        const rad = size * (0.28 + Math.random() * 0.2);
+        const g = ctx.createRadialGradient(rx, ry, 0, rx, ry, rad);
+        g.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function createPetalGeometry() {
+      const shape = new THREE.Shape();
+      shape.moveTo(0, -0.5);
+      shape.bezierCurveTo(0.45, -0.35, 0.65, 0.2, 0.28, 0.55);
+      shape.bezierCurveTo(0.1, 0.72, -0.1, 0.72, -0.28, 0.55);
+      shape.bezierCurveTo(-0.65, 0.2, -0.45, -0.35, 0, -0.5);
+
+      const geom = new THREE.ShapeGeometry(shape, 10);
+      const pos = geom.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const z = (x * x) * 0.55 + Math.sin(y * 2.5) * 0.08;
+        pos.setZ(i, z);
+      }
+      geom.computeVertexNormals();
+      return geom;
+    }
+
+    /**
+     * =========================================================================
+     * 3. SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+     * =========================================================================
+     */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x050103, 0.014);
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      220
+    );
+    camera.position.set(0, 12.2, 50);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x050103, 1);
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.048;
+    controls.enablePan = false;
+    controls.minDistance = 4.2;
+    controls.maxDistance = 60;
+    controls.maxPolarAngle = Math.PI * 0.54;
+    controls.target.set(0, 0.8, 0);
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.36;
+
+    let introActive = true;
+    const introStartPos = new THREE.Vector3(0, 12.2, 50);
+    const introTargetPos = new THREE.Vector3(0, 7.6, 23.8);
+    const introStartTime = performance.now();
+    const introDuration = 3800;
+
+    controls.addEventListener('start', () => {
+      introActive = false;
+      controls.autoRotate = false;
+    });
+    controls.addEventListener('end', () => {
+      controls.autoRotate = true;
+    });
+
+    const ambientLight = new THREE.AmbientLight(0x3a1019, 1.3);
+    scene.add(ambientLight);
+
+    const corePointLight = new THREE.PointLight(0xbe123c, 4.5, 28, 1.6);
+    corePointLight.position.set(0, 4.8, 0);
+    scene.add(corePointLight);
+
+    const rimLight = new THREE.DirectionalLight(0xe5b8a4, 0.85);
+    rimLight.position.set(-12, 16, -14);
+    scene.add(rimLight);
+
+    /**
+     * =========================================================================
+     * 4. MULTILINGUAL 3D ROSE (3,200 Right-Side-Up, Crisp, Large Phrases)
+     * =========================================================================
+     */
+    const atlas = createTextAtlas(LANGUAGES);
+
+    const positions = new Float32Array(TOTAL_INSTANCES * 3);
+    const colors = new Float32Array(TOTAL_INSTANCES * 3);
+    const sizes = new Float32Array(TOTAL_INSTANCES);
+    const glyphIndices = new Float32Array(TOTAL_INSTANCES);
+    const phases = new Float32Array(TOTAL_INSTANCES);
+
+    const colorCore = new THREE.Color('#b02140');       // Luminous deep ruby core
+    const colorMid = new THREE.Color('#e03e5e');        // Vibrant velvety crimson
+    const colorOuter = new THREE.Color('#f4728a');      // Soft luminous rose
+    const colorEdge = new THREE.Color('#fbe4db');       // Warm rose-gold / ivory lip
+    const colorStemDark = new THREE.Color('#1a5741');   // Readable shadowed emerald
+    const colorStemMid = new THREE.Color('#2f8263');    // Lush emerald
+    const colorStemLight = new THREE.Color('#64bd9b');  // Soft sage-emerald highlight
+    const tempColor = new THREE.Color();
+
+    let idx = 0;
+
+    // --- A. ROSE PETALS (Golden-angle phyllotaxis, 48 sculpted layers) ---
+    const petalPointsCount = Math.floor(TOTAL_INSTANCES * 0.77);
+    const numPetals = 48;
+    const goldenAngle = 2.399963229728653;
+
+    for (let i = 0; i < petalPointsCount; i++) {
+      const p = i % numPetals;
+      const layerT = p / (numPetals - 1);
+      const baseAngle = p * goldenAngle;
+
+      const slotIndex = Math.floor(i / numPetals);
+      const slotsPerPetal = Math.ceil(petalPointsCount / numPetals);
+      const gridCols = 7;
+      const gridRows = Math.ceil(slotsPerPetal / gridCols);
+      const gx = (slotIndex % gridCols) / Math.max(1, gridCols - 1);
+      const gy = Math.floor(slotIndex / gridCols) / Math.max(1, gridRows - 1);
+
+      const u = (gx - 0.5) * 2.0 + (Math.random() - 0.5) * 0.14;
+      const vRaw = Math.min(1, Math.max(0.03, gy + (Math.random() - 0.5) * 0.05));
+      const v = Math.pow(vRaw, 0.78);
+
+      const petalWidth = (0.58 + layerT * 0.7) * Math.sin(v * Math.PI * 0.94);
+      const localAngle = baseAngle + u * petalWidth;
+
+      const baseRadius = 0.6 + layerT * 3.18;
+      const openTilt = 0.24 + layerT * 1.18;
+      const curlBack = Math.pow(v, 2.55) * (0.48 + layerT * 1.65);
+
+      const radius = baseRadius + v * (1.85 + layerT * 4.0) * Math.sin(openTilt) + curlBack * 0.36;
+      const y = 3.25 + (v * (3.15 + layerT * 1.65)) * Math.cos(openTilt * 0.72) - curlBack * 0.58 - layerT * 0.92;
+
+      const ruffle = Math.sin(u * Math.PI * 2.6) * Math.pow(v, 2.0) * 0.24;
+
+      positions[idx * 3] = Math.cos(localAngle) * (radius + ruffle);
+      positions[idx * 3 + 1] = y + (Math.random() - 0.5) * 0.05;
+      positions[idx * 3 + 2] = Math.sin(localAngle) * (radius + ruffle);
+
+      const colorMix = Math.min(1, Math.max(0, layerT * 0.68 + v * 0.36));
+      if (colorMix < 0.45) {
+        tempColor.copy(colorCore).lerp(colorMid, colorMix / 0.45);
+      } else {
+        tempColor.copy(colorMid).lerp(colorOuter, (colorMix - 0.45) / 0.55);
+      }
+      if (v > 0.7 && Math.random() > 0.25) {
+        tempColor.lerp(colorEdge, 0.42 + (v - 0.7) * 1.75);
+      }
+
+      colors[idx * 3] = tempColor.r;
+      colors[idx * 3 + 1] = tempColor.g;
+      colors[idx * 3 + 2] = tempColor.b;
+
+      // 1.55x–1.7x larger word sizing for effortless reading
+      sizes[idx] = 1.68 + Math.random() * 0.72 + layerT * 0.42;
+      glyphIndices[idx] = Math.floor(Math.random() * atlas.count);
+      phases[idx] = Math.random() * Math.PI * 2;
+      idx++;
+    }
+
+    // --- B. CALYX / SEPALS (5 cradling green leaves beneath the bloom) ---
+    const calyxPointsCount = Math.floor(TOTAL_INSTANCES * 0.05);
+    const numSepals = 5;
+    for (let i = 0; i < calyxPointsCount; i++) {
+      const s = i % numSepals;
+      const sepalAngle = (s / numSepals) * Math.PI * 2 + 0.3;
+      const u = Math.random();
+      const v = (Math.random() - 0.5) * 2.0;
+      const width = (1.0 - u) * 0.52 * Math.sin(Math.pow(u, 0.45) * Math.PI);
+
+      const angle = sepalAngle + v * width;
+      const rad = 0.48 + u * 2.85;
+      const y = 2.6 - u * 0.65 - Math.pow(u, 2.2) * 1.15 + Math.cos(u * Math.PI) * 0.35;
+
+      positions[idx * 3] = Math.cos(angle) * rad;
+      positions[idx * 3 + 1] = y;
+      positions[idx * 3 + 2] = Math.sin(angle) * rad;
+
+      tempColor.copy(colorStemDark).lerp(colorStemLight, 0.28 + u * 0.62);
+      colors[idx * 3] = tempColor.r;
+      colors[idx * 3 + 1] = tempColor.g;
+      colors[idx * 3 + 2] = tempColor.b;
+
+      sizes[idx] = 1.42 + Math.random() * 0.52;
+      glyphIndices[idx] = Math.floor(Math.random() * atlas.count);
+      phases[idx] = Math.random() * Math.PI * 2;
+      idx++;
+    }
+
+    // --- C. CURVED ORGANIC STEM + SUBTLE THORNS ---
+    const stemPointsCount = Math.floor(TOTAL_INSTANCES * 0.085);
+    for (let i = 0; i < stemPointsCount; i++) {
+      const t = i / Math.max(1, stemPointsCount - 1);
+      const y = 2.55 - t * (2.55 - GROUND_Y);
+      const curveX = Math.sin(t * Math.PI * 0.9) * 1.1;
+      const curveZ = Math.cos(t * Math.PI * 0.62) * 0.45 - 0.45;
+      const theta = Math.random() * Math.PI * 2;
+      const r = 0.24 + (1 - t) * 0.11 + (Math.random() - 0.5) * 0.06;
+
+      let px = curveX + Math.cos(theta) * r;
+      let pz = curveZ + Math.sin(theta) * r;
+
+      if (i % 24 === 0 && t > 0.15 && t < 0.85) {
+        const thornAngle = Math.floor(t * 10) * 2.1;
+        px += Math.cos(thornAngle) * 0.52;
+        pz += Math.sin(thornAngle) * 0.52;
+        tempColor.copy(colorCore).lerp(colorStemDark, 0.25);
+      } else {
+        tempColor.copy(colorStemDark).lerp(colorStemMid, 0.25 + Math.random() * 0.75);
+      }
+
+      positions[idx * 3] = px;
+      positions[idx * 3 + 1] = y;
+      positions[idx * 3 + 2] = pz;
+
+      colors[idx * 3] = tempColor.r;
+      colors[idx * 3 + 1] = tempColor.g;
+      colors[idx * 3 + 2] = tempColor.b;
+
+      sizes[idx] = 1.42 + Math.random() * 0.5;
+      glyphIndices[idx] = Math.floor(Math.random() * atlas.count);
+      phases[idx] = Math.random() * Math.PI * 2;
+      idx++;
+    }
+
+    // --- D. TWO ARCHED, VEINED LEAVES ---
+    const remaining = TOTAL_INSTANCES - idx;
+    for (let i = 0; i < remaining; i++) {
+      const isRight = i % 2 === 0;
+      const u = Math.random();
+      const v = (Math.random() - 0.5) * 2.0;
+      const widthProfile = Math.sin(Math.pow(u, 0.82) * Math.PI) * 1.75;
+
+      const baseY = isRight ? -2.0 : -4.4;
+      const dir = isRight ? 1 : -1;
+      const stemT = (2.55 - baseY) / (2.55 - GROUND_Y);
+      const stemX = Math.sin(stemT * Math.PI * 0.9) * 1.1;
+      const stemZ = Math.cos(stemT * Math.PI * 0.62) * 0.45 - 0.45;
+
+      const veinHighlight = Math.exp(-Math.abs(v) * 5.5) * 0.42;
+      const x = stemX + dir * (u * 4.8);
+      const y = baseY - u * 1.3 + Math.sin(u * Math.PI) * 0.65 - Math.abs(v) * 0.22;
+      const z = stemZ + v * widthProfile + (isRight ? 0.25 : -0.25);
+
+      positions[idx * 3] = x;
+      positions[idx * 3 + 1] = y;
+      positions[idx * 3 + 2] = z;
+
+      tempColor.copy(colorStemDark).lerp(colorStemLight, Math.min(1, 0.25 + u * 0.55 + veinHighlight));
+      colors[idx * 3] = tempColor.r;
+      colors[idx * 3 + 1] = tempColor.g;
+      colors[idx * 3 + 2] = tempColor.b;
+
+      sizes[idx] = 1.48 + Math.random() * 0.52;
+      glyphIndices[idx] = Math.floor(Math.random() * atlas.count);
+      phases[idx] = Math.random() * Math.PI * 2;
+      idx++;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+    geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+    geometry.setAttribute('aGlyph', new THREE.BufferAttribute(glyphIndices, 1));
+    geometry.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+    const roseMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) },
+        uAtlas: { value: atlas.texture },
+        uCols: { value: atlas.cols },
+        uRows: { value: atlas.rows }
+      },
+      vertexShader: `
+        attribute vec3 aColor;
+        attribute float aSize;
+        attribute float aGlyph;
+        attribute float aPhase;
+
+        uniform float uTime;
+        uniform float uPixelRatio;
+
+        varying vec3 vColor;
+        varying float vGlyph;
+        varying float vAlpha;
+
+        void main() {
+          vColor = aColor;
+          vGlyph = aGlyph;
+
+          vec3 pos = position;
+          pos.y += sin(uTime * 0.55 + aPhase) * 0.035;
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          float dist = max(1.0, -mvPosition.z);
+
+          // Larger sprite footprint (~1.6x) so every phrase reads crisply while orbiting
+          gl_PointSize = clamp(aSize * (560.0 / dist) * uPixelRatio, 18.0, 240.0);
+          vAlpha = 0.88 + 0.12 * sin(uTime * 0.95 + aPhase);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uAtlas;
+        uniform float uCols;
+        uniform float uRows;
+
+        varying vec3 vColor;
+        varying float vGlyph;
+        varying float vAlpha;
+
+        void main() {
+          float col = mod(floor(vGlyph + 0.5), uCols);
+          float row = floor((vGlyph + 0.5) / uCols);
+
+          // FIX: Use gl_PointCoord directly (y = 0 at top) with flipY = false on the CanvasTexture
+          // so every "I love you" phrase renders strictly RIGHT-SIDE UP and left-to-right.
+          vec2 uv = gl_PointCoord;
+          uv.y = (uv.y - 0.5) * 2.5 + 0.5;
+          if (uv.y < 0.0 || uv.y > 1.0) discard;
+
+          vec2 atlasUV = vec2(
+            (col + uv.x) / uCols,
+            (row + uv.y) / uRows
+          );
+
+          vec4 tex = texture2D(uAtlas, atlasUV);
+          if (tex.a < 0.08) discard;
+
+          // Keep the dark outline crisp for contrast, tint the bright letter core warmly
+          float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+          vec3 finalColor = mix(vec3(0.05, 0.01, 0.02), vColor * 1.22, smoothstep(0.16, 0.68, lum));
+
+          gl_FragColor = vec4(finalColor, tex.a * vAlpha);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.NormalBlending
+    });
+
+    const rosePoints = new THREE.Points(geometry, roseMaterial);
+    scene.add(rosePoints);
+
+    // Subtle pulsing crimson core glow inside the rose center
+    const coreGlowTex = createSoftRadialTexture(
+      'rgba(225, 29, 72, 0.5)',
+      'rgba(136, 19, 55, 0.2)',
+      'rgba(0, 0, 0, 0)'
+    );
+    const coreGlowMat = new THREE.SpriteMaterial({
+      map: coreGlowTex,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      opacity: 0.65
+    });
+    const coreGlowSprite = new THREE.Sprite(coreGlowMat);
+    coreGlowSprite.position.set(0, 4.6, 0);
+    coreGlowSprite.scale.set(6.5, 6.5, 1);
+    scene.add(coreGlowSprite);
+
+    /**
+     * =========================================================================
+     * 5. DETAILED SCENERY: OBSIDIAN MIRROR GROUND, RIPPLES & LIGHT POOL
+     * =========================================================================
+     */
+    const mirrorGeo = new THREE.CircleGeometry(48, 72);
+    const mirrorMat = new THREE.MeshStandardMaterial({
+      color: 0x070205,
+      roughness: 0.16,
+      metalness: 0.88
+    });
+    const mirrorGround = new THREE.Mesh(mirrorGeo, mirrorMat);
+    mirrorGround.rotation.x = -Math.PI / 2;
+    mirrorGround.position.y = GROUND_Y;
+    scene.add(mirrorGround);
+
+    const poolTex = createSoftRadialTexture(
+      'rgba(159, 18, 57, 0.42)',
+      'rgba(88, 12, 32, 0.18)',
+      'rgba(0, 0, 0, 0)'
+    );
+    const poolMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 24),
+      new THREE.MeshBasicMaterial({
+        map: poolTex,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0.75
+      })
+    );
+    poolMesh.rotation.x = -Math.PI / 2;
+    poolMesh.position.y = GROUND_Y + 0.02;
+    scene.add(poolMesh);
+
+    const ripples = [];
+    for (let i = 0; i < 3; i++) {
+      const ringGeo = new THREE.RingGeometry(0.95, 1.0, 64);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0xbe123c,
+        transparent: true,
+        opacity: 0.2,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = GROUND_Y + 0.03;
+      ring.userData = { phase: i * (1 / 3) };
+      scene.add(ring);
+      ripples.push(ring);
+    }
+
+    /**
+     * =========================================================================
+     * 6. FALLEN & DRIFTING CRIMSON PETALS (22 drifting, 16 resting)
+     * =========================================================================
+     */
+    const petalGeo = createPetalGeometry();
+    const petalBaseColors = [0x6e0b1e, 0x881326, 0xa81632, 0x520714];
+
+    const driftingPetals = [];
+    for (let i = 0; i < 22; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: petalBaseColors[i % petalBaseColors.length],
+        roughness: 0.55,
+        metalness: 0.12,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.88
+      });
+      const mesh = new THREE.Mesh(petalGeo, mat);
+      const scale = 0.42 + Math.random() * 0.32;
+      mesh.scale.set(scale, scale, scale);
+      mesh.userData = {
+        angle: Math.random() * Math.PI * 2,
+        radius: 2.2 + Math.random() * 9.5,
+        speed: 0.12 + Math.random() * 0.18,
+        fallSpeed: 0.42 + Math.random() * 0.5,
+        y: GROUND_Y + Math.random() * 22,
+        rotSpeedX: (Math.random() - 0.5) * 1.1,
+        rotSpeedZ: (Math.random() - 0.5) * 1.1,
+        swayPhase: Math.random() * Math.PI * 2
+      };
+      scene.add(mesh);
+      driftingPetals.push(mesh);
+    }
+
+    for (let i = 0; i < 16; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: petalBaseColors[i % petalBaseColors.length],
+        roughness: 0.48,
+        metalness: 0.18,
+        side: THREE.DoubleSide
+      });
+      const mesh = new THREE.Mesh(petalGeo, mat);
