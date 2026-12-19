@@ -1,51 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7e9e6">
-<title>For Enida · National Princess Day</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="ambient" aria-hidden="true"><div id="stars"></div><span class="glow g1"></span><span class="glow g2"></span></div>
-<main>
-<section class="screen active" id="welcome">
-  <div class="ornament">✦　❧　✦</div><p class="eyebrow">A little something, just for you</p>
-  <div class="crest">E<span>✧</span></div>
-  <h1>A Royal<br><em>Announcement</em></h1>
-  <p class="intro">A special day calls for a special person.<br>Your invitation awaits, Princess.</p>
-  <button class="primary" data-next="letter">Open your invitation <b>↗</b></button>
-  <p class="date">18 NOVEMBER <i>·</i> NATIONAL PRINCESS DAY</p>
-  <div class="ornament bottom">❧　✦　❧</div>
-</section>
-
-<section class="screen" id="letter" aria-hidden="true">
-  <article class="paper">
-    <div class="seal">E</div><p class="eyebrow">By royal decree</p>
-    <h2>To Enida,</h2><div class="rule">✦</div>
-    <p>On this 18th of November, the kingdom celebrates its princess — but I get to celebrate someone far more special.</p>
-    <p>Your kindness makes ordinary days brighter, your smile feels like a little bit of magic, and having you in my life is a gift I never want to take for granted.</p>
-    <p>So today, let the world know what I already know: you deserve all the beauty, joy, and love a fairytale could ever hold.</p>
-    <p class="signature">With all my love,</p><p class="sign-name">Your biggest admirer</p>
-    <button class="primary" data-next="final">One last royal surprise <b>✧</b></button>
-  </article>
-  <p class="date">A MESSAGE SEALED WITH LOVE <i>·</i> 18.11</p>
-</section>
-
-<section class="screen" id="final" aria-hidden="true">
-  <div class="crown">♕</div><p class="eyebrow">The crown was always yours</p>
-  <h2>Happy National<br><em>Princess Day</em></h2>
-  <div class="portrait-wrap"><img src="enida.jpg" alt="A portrait of Enida"><span class="portrait-corner">✧</span></div>
-  <p class="her-name">Enida</p><div class="heart-rule">✧　♡　✧</div>
-  <p class="final-copy">May your days be as lovely as your heart,<br>and may you never forget how cherished you are.</p>
-  <p class="promise">Today, tomorrow, and every day —<br>you'll always be my princess.</p>
-  <button class="text-button" id="again">Read it again ↺</button>
-  <p class="date">✦　18 NOVEMBER　✦</p>
-</section>
-</main>
-<button class="sound" id="sound" aria-label="Toggle gentle chimes">♫ <span>Sound off</span></button>
-<script src="script.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09060b"><meta name="description" content="A rose made from thousands of ways to say I love you."><title>Language of Love — A rose in every language</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css"></head>
+<body><header><a class="wordmark" href="#home">LANGUAGE <i>OF</i> LOVE</a><nav><a href="#words">The words</a><a href="#share">Share the rose</a></nav></header>
+<main><section class="hero" id="home"><div class="intro"><p class="eyebrow">A thousand tongues. One feeling.</p><h1>Love is a<br><em>universal</em><br>language.</h1><p class="lead">A rose shaped from declarations of love gathered from around the world. Every petal says it differently. Every petal means the same.</p><div class="numbers"><div><b>22,186</b><span>love notes</span></div><div><b>117</b><span>languages</span></div><div><b>∞</b><span>ways to feel</span></div></div><div class="hero-actions"><a class="button" href="#words">Discover the words</a><a class="button outline" href="#share">Share the rose ↗</a></div></div><div class="rose-wrap"><canvas id="rose" aria-label="Three dimensional rotating rose made of love phrases"></canvas><div class="loading" id="loading">Growing something beautiful…</div><div class="hint">Drag to rotate · Touch to explore</div></div><div class="scroll">SCROLL TO FEEL THE LOVE <span>↓</span></div></section>
+<section class="words section" id="words"><p class="eyebrow center">Different words · same heartbeat</p><h2>Love, in every language.</h2><p class="section-lead">Across borders, alphabets and oceans, the words change. The feeling does not.</p><div class="phrase-grid" id="phraseGrid"></div><p class="small-note">A small selection from the rose. The full collection is woven into its petals.</p></section>
+<section class="share section" id="share"><p class="eyebrow center">A little thing worth sharing</p><h2>Send someone a rose.</h2><p class="section-lead">Save this floral QR card, print it, or send it to someone who should know how loved they are.</p><div class="qr-card"><div class="qr-copy"><span class="ornament">✿</span><h3>Keep a little<br>love close.</h3><p>Scan the code to open the Language of Love rose. A tiny doorway to something beautiful.</p><div class="qr-buttons"><button class="button" id="downloadQR">Download rose QR</button><button class="button outline" id="copyLink">Copy website link</button></div><p class="status" id="qrStatus" aria-live="polite"></p></div><div class="qr-paper"><div id="qrcode"></div><span>LANGUAGE OF LOVE</span></div></div></section></main><footer>Made of words <span>♥</span> held together by love</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script type="module" src="./script.js"></script></body></html>
