@@ -1,17 +1,18 @@
 # Language of Love 🌹
 
-A standalone, mobile-friendly experience featuring a rotating 3D rose whose layered petals are filled with multilingual declarations of love.
+A romantic, single-page anniversary experience built around the supplied 3D rose.
 
 ## Features
-- 3D rose built from curved, layered petal geometry.
-- Petal surfaces filled with repeated multilingual love phrases; green text textures on the stem and leaves.
-- Slow rotation, pointer/touch drag control, and zoom.
-- Language phrase gallery.
-- Floral QR card generated in the browser. The QR encodes the deployed website URL and can be downloaded as a PNG.
+- The original Three.js rose scene, including its 3,200 text particles, 48 petal layers, multilingual phrase atlas, curved stem, leaves, lighting, drifting petals, mist, stars, embers, and orbit controls.
+- Anniversary dedication: “Happy Anniversary my penguin”.
+- Introductory hero section and navigation.
+- A multilingual phrase gallery populated from the same language dataset used by the rose.
+- A floral QR card that encodes the deployed website URL, with download-as-PNG and copy-link actions.
+- Responsive layout for desktop and mobile.
 
 ## Publish
 GitHub Actions deploys the root directory to GitHub Pages whenever changes are pushed to `main`. In repository Settings → Pages, select **GitHub Actions** as the deployment source if it is not already selected.
 
-The QR code is generated from the current page URL, so it automatically points to the live website once deployed.
+The QR code is generated from the current page URL, so it points to the live website after deployment.
 
 Three.js and QRCode.js are loaded from public CDNs; an internet connection is required.
