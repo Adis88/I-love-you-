@@ -121,114 +121,6 @@
         0 0 24px rgba(225, 174, 150, 0.45),
         0 0 48px rgba(159, 18, 57, 0.34);
     }
-
-
-    /* Added site shell: the supplied Three.js rose and its scene code remain untouched. */
-    html { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth; }
-    body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
-    #canvas-container { position: fixed; inset: 0; }
-    .vignette { position: fixed; }
-    .site-header {
-      position: fixed; inset: 0 0 auto; z-index: 8; display: flex; align-items: center;
-      justify-content: space-between; padding: 22px clamp(20px, 5vw, 76px);
-      background: linear-gradient(180deg, rgba(5,1,3,.84), rgba(5,1,3,0));
-      backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
-    }
-    .site-brand { color: #f7e3eb; text-decoration: none; font: 500 11px Inter, sans-serif;
-      letter-spacing: .24em; text-transform: uppercase; }
-    .site-brand span { color: #d98da8; }
-    .site-nav { display: flex; gap: clamp(14px, 3vw, 34px); }
-    .site-nav a { color: rgba(248,226,235,.78); text-decoration: none; font: 500 9px Inter,sans-serif;
-      letter-spacing: .16em; text-transform: uppercase; transition: color .2s; }
-    .site-nav a:hover { color: #f3b7cb; }
-    .hero-intro { position: relative; z-index: 4; min-height: 100svh; display: flex; align-items: flex-start;
-      padding: clamp(120px, 19vh, 190px) clamp(22px, 7vw, 110px) 170px; pointer-events: none; }
-    .hero-copy { max-width: 390px; padding: 20px 24px 24px; border-left: 1px solid rgba(218,150,174,.48);
-      background: linear-gradient(90deg, rgba(5,1,3,.56), rgba(5,1,3,.16), transparent); }
-    .hero-kicker { color: #d8a1b3; font: 500 9px Inter,sans-serif; letter-spacing: .27em; text-transform: uppercase; margin: 0 0 20px; }
-    .hero-title { color: #f7e4e9; font: 400 clamp(46px, 6vw, 82px)/.91 'Cormorant Garamond', Georgia,serif;
-      letter-spacing: -.035em; margin: 0 0 18px; text-shadow: 0 5px 30px #000; }
-    .hero-title em { color: #e6a1b8; font-weight: 400; }
-    .hero-description { max-width: 340px; color: rgba(246,224,232,.8); font: 400 16px/1.65 'Cormorant Garamond',Georgia,serif;
-      text-shadow: 0 2px 14px #000; margin: 0 0 23px; }
-    .hero-link { display: inline-flex; align-items: center; gap: 12px; color: #f5dce5; text-decoration: none;
-      font: 500 9px Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid #bd718d;
-      padding: 0 0 8px; pointer-events: auto; }
-    .hero-link span { color: #df9db3; font-size: 15px; }
-    .message-overlay { z-index: 6; transition: opacity 1s ease, transform 1s ease; }
-    .message-overlay.scrolled-away { opacity: 0 !important; transform: translateY(14px); }
-    .content-section { position: relative; z-index: 4; padding: 105px clamp(22px, 7vw, 110px) 115px;
-      background: linear-gradient(180deg, rgba(5,1,3,.78), rgba(12,3,8,.91)); border-top: 1px solid rgba(224,160,181,.12); }
-    .section-inner { max-width: 1120px; margin: 0 auto; }
-    .section-kicker { text-align: center; color: #d8a1b3; font: 500 9px Inter,sans-serif; letter-spacing: .28em;
-      text-transform: uppercase; margin: 0 0 16px; }
-    .section-title { color: #f5e1e8; text-align: center; font: 400 clamp(40px, 5vw, 64px)/1 'Cormorant Garamond',Georgia,serif;
-      margin: 0 0 14px; }
-    .section-lead { max-width: 590px; margin: 0 auto 42px; text-align: center; color: rgba(235,211,221,.74);
-      font: 400 17px/1.6 'Cormorant Garamond',Georgia,serif; }
-    .phrase-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
-    .phrase-card { min-height: 88px; padding: 17px 18px; border: 1px solid rgba(190,112,142,.23);
-      background: linear-gradient(145deg,rgba(255,235,243,.07),rgba(255,235,243,.018));
-      transition: transform .22s,border-color .22s,background .22s; }
-    .phrase-card:hover { transform: translateY(-3px); border-color: rgba(230,160,185,.65); background: rgba(255,235,243,.09); }
-    .phrase-card strong { display: block; color: #f1c6d5; font: 500 21px 'Cormorant Garamond',Georgia,serif; margin-bottom: 5px; }
-    .phrase-card span { color: rgba(221,190,204,.65); font: 500 8px Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; }
-    .section-footnote { text-align: center; color: rgba(221,190,204,.58); font: italic 14px 'Cormorant Garamond',Georgia,serif; margin: 26px 0 0; }
-    .share-section { padding-top: 92px; padding-bottom: 130px; }
-    .share-card { max-width: 790px; margin: 0 auto; padding: clamp(24px,5vw,48px); display: grid;
-      grid-template-columns: 1fr 240px; align-items: center; gap: 34px; position: relative; overflow: hidden;
-      border: 1px solid rgba(213,150,174,.42); background: linear-gradient(135deg,rgba(47,15,29,.92),rgba(12,4,9,.94));
-      box-shadow: 0 25px 90px rgba(0,0,0,.24); }
-    .share-card:before { content: '❀'; position: absolute; top: -50px; left: -12px; color: rgba(221,143,169,.1); font-size: 140px; }
-    .share-copy { position: relative; z-index: 1; }
-    .share-ornament { color: #d99ab1; font-size: 24px; }
-    .share-title { color: #f7e5eb; font: 400 42px/.98 'Cormorant Garamond',Georgia,serif; margin: 12px 0; }
-    .share-text { color: rgba(235,211,221,.78); font: 400 17px/1.55 'Cormorant Garamond',Georgia,serif; max-width: 360px; }
-    .share-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .rose-button { border: 1px solid #c17b98; background: linear-gradient(135deg,#bd6e8d,#873b5c); color: white;
-      padding: 13px 17px; font: 500 8px Inter,sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
-      transition: transform .2s,box-shadow .2s; }
-    .rose-button.secondary { background: rgba(255,255,255,.035); border-color: rgba(206,147,168,.45); color: #f1dce4; }
-    .rose-button:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(210,107,148,.22); }
-    .share-status { min-height: 18px; color: #e8b6c8; font: 11px Inter,sans-serif; margin-top: 10px; overflow-wrap: anywhere; }
-    .qr-paper { position: relative; z-index: 1; padding: 14px; background: #fff9fb; text-align: center; box-shadow: 0 0 36px rgba(210,107,148,.19); }
-    .qr-paper:before { content: '✿'; position: absolute; right: -12px; top: -20px; color: #c97b99; font-size: 25px; }
-    #qrcode { width: 210px; height: 210px; margin: 0 auto; display: grid; place-items: center; }
-    #qrcode canvas, #qrcode img { display: block; width: 100% !important; height: 100% !important; }
-    .qr-caption { color: #704458; font: 500 8px Inter,sans-serif; letter-spacing: .2em; padding-top: 10px; }
-    .site-footer { position: relative; z-index: 4; text-align: center; padding: 25px 16px; color: rgba(222,190,203,.55);
-      background: rgba(5,1,3,.94); border-top: 1px solid rgba(255,255,255,.07); font: 500 8px Inter,sans-serif;
-      letter-spacing: .2em; text-transform: uppercase; }
-    .site-footer span { color: #d98da8; margin: 0 8px; }
-    @media(max-width:850px) {
-      .hero-intro { align-items: flex-start; padding-top: 112px; padding-bottom: 190px; }
-      .hero-copy { max-width: 330px; padding: 15px 18px 18px; }
-      .phrase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .share-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-      .share-text { margin-left: auto; margin-right: auto; }
-      .share-actions { justify-content: center; }
-    }
-    @media(max-width:520px) {
-      .site-header { padding: 17px 17px; }
-      .site-brand { font-size: 9px; letter-spacing: .16em; }
-      .site-nav { gap: 13px; }
-      .site-nav a { font-size: 7px; letter-spacing: .1em; }
-      .hero-intro { min-height: 100svh; padding: 100px 18px 190px; }
-      .hero-copy { max-width: 290px; background: linear-gradient(90deg,rgba(5,1,3,.66),rgba(5,1,3,.18),transparent); }
-      .hero-title { font-size: clamp(44px,13vw,60px); }
-      .hero-description { font-size: 14px; max-width: 265px; }
-      .message-overlay { bottom: 3.5vh; }
-      .quote-text { font-size: 1rem; }
-      .anniversary-line { font-size: clamp(1.3rem,6vw,1.8rem); }
-      .content-section { padding: 78px 18px 86px; }
-      .phrase-card { padding: 13px 11px; min-height: 78px; }
-      .phrase-card strong { font-size: 18px; }
-      .share-title { font-size: 37px; }
-      #qrcode { width: 190px; height: 190px; }
-      .qr-paper { width: 220px; }
-    }
-    @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*:before,*:after { transition-duration: .01ms !important; } }
-
   </style>
 
   <!-- ES Module Import Map for Three.js -->
@@ -256,62 +148,6 @@
       Happy Anniversary my penguin
     </p>
   </div>
-
-  <header class="site-header">
-    <a class="site-brand" href="#home">LANGUAGE <span>OF</span> LOVE</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#words">The words</a>
-      <a href="#share">Share the rose</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero-intro" id="home" aria-label="Introduction">
-      <div class="hero-copy">
-        <p class="hero-kicker">A thousand tongues. One feeling.</p>
-        <h1 class="hero-title">Love is a<br><em>universal</em><br>language.</h1>
-        <p class="hero-description">A rose shaped from declarations of love gathered from around the world. Every petal says it differently. Every petal means the same.</p>
-        <a class="hero-link" href="#words">Discover the words <span>↓</span></a>
-      </div>
-    </section>
-
-    <section class="content-section" id="words">
-      <div class="section-inner">
-        <p class="section-kicker">Different words · same heartbeat</p>
-        <h2 class="section-title">Love, in every language.</h2>
-        <p class="section-lead">Across borders, alphabets and oceans, the words change. The feeling does not. These are some of the words woven into the rose above.</p>
-        <div class="phrase-grid" id="phraseGrid" aria-live="polite"></div>
-        <p class="section-footnote">The full collection lives inside every petal of the rose.</p>
-      </div>
-    </section>
-
-    <section class="content-section share-section" id="share">
-      <div class="section-inner">
-        <p class="section-kicker">A little thing worth sharing</p>
-        <h2 class="section-title">Send someone a rose.</h2>
-        <p class="section-lead">Save this floral QR card, print it, or send it to someone who should know how loved they are.</p>
-        <div class="share-card">
-          <div class="share-copy">
-            <span class="share-ornament">✿</span>
-            <h3 class="share-title">Keep a little<br>love close.</h3>
-            <p class="share-text">Scan the code to open this rose and its little message. A tiny doorway to something beautiful.</p>
-            <div class="share-actions">
-              <button class="rose-button" id="downloadQR" type="button">Download rose QR</button>
-              <button class="rose-button secondary" id="copyLink" type="button">Copy website link</button>
-            </div>
-            <p class="share-status" id="qrStatus" aria-live="polite"></p>
-          </div>
-          <div class="qr-paper">
-            <div id="qrcode" aria-label="QR code linking to this website"></div>
-            <div class="qr-caption">LANGUAGE OF LOVE</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">Made of words <span>♥</span> held together by love</footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -998,3 +834,165 @@
         side: THREE.DoubleSide
       });
       const mesh = new THREE.Mesh(petalGeo, mat);
+      const r = 1.2 + Math.pow(Math.random(), 0.75) * 7.8;
+      const a = Math.random() * Math.PI * 2;
+      const scale = 0.46 + Math.random() * 0.36;
+      mesh.scale.set(scale, scale, scale);
+      mesh.position.set(Math.cos(a) * r, GROUND_Y + 0.04 + Math.random() * 0.03, Math.sin(a) * r);
+      mesh.rotation.set(-Math.PI / 2 + (Math.random() - 0.5) * 0.25, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.2);
+      scene.add(mesh);
+    }
+
+    /**
+     * =========================================================================
+     * 7. LOW-LYING MIST WISPS, BOKEH ORBS, STARS & DRIFTING EMBERS
+     * =========================================================================
+     */
+    const mistTex = createMistTexture();
+    const mistSprites = [];
+    for (let i = 0; i < 14; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: mistTex,
+        color: i % 2 === 0 ? 0x4c0d20 : 0x26101b,
+        transparent: true,
+        opacity: 0.14 + Math.random() * 0.1,
+        depthWrite: false
+      });
+      const sprite = new THREE.Sprite(mat);
+      const angle = (i / 14) * Math.PI * 2;
+      const dist = 4 + Math.random() * 14;
+      sprite.position.set(Math.cos(angle) * dist, GROUND_Y + 1.2 + Math.random() * 1.8, Math.sin(angle) * dist);
+      const s = 12 + Math.random() * 10;
+      sprite.scale.set(s, s * 0.42, 1);
+      sprite.userData = { angle, dist, speed: 0.025 + Math.random() * 0.03, baseY: sprite.position.y, phase: Math.random() * 6.28 };
+      scene.add(sprite);
+      mistSprites.push(sprite);
+    }
+
+    const bokehTex = createSoftRadialTexture(
+      'rgba(255, 232, 220, 0.32)',
+      'rgba(190, 60, 88, 0.1)',
+      'rgba(0, 0, 0, 0)'
+    );
+    const bokehGroup = new THREE.Group();
+    const bokehPalette = [0x9f1239, 0xd4af8a, 0x6b0f26, 0xe8a5b3];
+    for (let i = 0; i < 28; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: bokehTex,
+        color: bokehPalette[i % bokehPalette.length],
+        transparent: true,
+        opacity: 0.12 + Math.random() * 0.16,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const s = new THREE.Sprite(mat);
+      const theta = Math.random() * Math.PI * 2;
+      const radius = 26 + Math.random() * 32;
+      s.position.set(Math.cos(theta) * radius, -2 + Math.random() * 24, Math.sin(theta) * radius);
+      const sz = 2.8 + Math.random() * 5.2;
+      s.scale.set(sz, sz, 1);
+      bokehGroup.add(s);
+    }
+    scene.add(bokehGroup);
+
+    const starCount = 420;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.random() * Math.PI * 0.48;
+      const rad = 68 + Math.random() * 45;
+      starPos[i * 3] = Math.sin(phi) * Math.cos(theta) * rad;
+      starPos[i * 3 + 1] = Math.cos(phi) * rad - 8;
+      starPos[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * rad;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({
+      color: 0xf4dfd5,
+      size: 0.22,
+      transparent: true,
+      opacity: 0.45,
+      blending: THREE.AdditiveBlending
+    });
+    scene.add(new THREE.Points(starGeo, starMat));
+
+    const emberCount = 280;
+    const emberPos = new Float32Array(emberCount * 3);
+    const emberColors = new Float32Array(emberCount * 3);
+    const emberSpeeds = new Float32Array(emberCount);
+    const emberCrimson = new THREE.Color('#be123c');
+    const emberGold = new THREE.Color('#e0be99');
+
+    for (let i = 0; i < emberCount; i++) {
+      emberPos[i * 3] = (Math.random() - 0.5) * 40;
+      emberPos[i * 3 + 1] = GROUND_Y + Math.random() * 32;
+      emberPos[i * 3 + 2] = (Math.random() - 0.5) * 40;
+      emberSpeeds[i] = 0.25 + Math.random() * 0.55;
+
+      const c = Math.random() < 0.42 ? emberGold : emberCrimson;
+      emberColors[i * 3] = c.r;
+      emberColors[i * 3 + 1] = c.g;
+      emberColors[i * 3 + 2] = c.b;
+    }
+
+    const emberGeo = new THREE.BufferGeometry();
+    emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+    emberGeo.setAttribute('color', new THREE.BufferAttribute(emberColors, 3));
+    const emberMat = new THREE.PointsMaterial({
+      size: 0.16,
+      map: createSoftRadialTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0.45)', 'rgba(0,0,0,0)'),
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.62,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const embers = new THREE.Points(emberGeo, emberMat);
+    scene.add(embers);
+
+    /**
+     * =========================================================================
+     * 8. DEDICATION REVEAL & RESPONSIVE RESIZE
+     * =========================================================================
+     */
+    const messageOverlay = document.getElementById('message-overlay');
+    setTimeout(() => {
+      messageOverlay.classList.add('visible');
+    }, introDuration + 150);
+
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      const pr = Math.min(window.devicePixelRatio, 2);
+      renderer.setPixelRatio(pr);
+      roseMaterial.uniforms.uPixelRatio.value = pr;
+    });
+
+    /**
+     * =========================================================================
+     * 9. ANIMATION LOOP
+     * =========================================================================
+     */
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      roseMaterial.uniforms.uTime.value = elapsed;
+
+      if (introActive) {
+        const t = Math.min(1, (performance.now() - introStartTime) / introDuration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        camera.position.lerpVectors(introStartPos, introTargetPos, eased);
+        if (t >= 1) introActive = false;
+      }
+
+      const pulse = 0.88 + 0.12 * Math.sin(elapsed * 1.4);
+      coreGlowMat.opacity = 0.52 * pulse;
+      coreGlowSprite.scale.set(6.5 * pulse, 6.5 * pulse, 1);
+      corePointLight.intensity = 4.2 + 0.8 * Math.sin(elapsed * 1.4);
