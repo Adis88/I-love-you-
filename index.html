@@ -43,7 +43,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 // ====== PERSONALIZE HERE ======
 document.getElementById('sig').textContent="Happy Anniversary, my penguin!";
 // ==============================
-const PH=["I love you","Te amo","Je t'aime","Ich liebe dich","Ti amo","Eu te amo","Volim te","Ljubim te","Я тебя люблю","Я тебе кохаю","Kocham cię","Miluji tě","Ľúbim ťa","Обичам те","Σ' αγαπώ","Seni seviyorum","Ik hou van jou","Jag älskar dig","Jeg elsker deg","Minä rakastan sinua","Ég elska þig","Szeretlek","Te iubesc","Të dua","Aš tave myliu","Es tevi mīlu","Ma armastan sind","Gráim thú","Rwy'n dy garu di","Maite zaitut","T'estimo","أحبك","אני אוהב אותך","دوستت دارم","मैं तुमसे प्यार करता हूँ","আমি তোমায় ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","愛してる","사랑해","我爱你","我愛你","Anh yêu em","ฉันรักคุณ","Aku cinta kamu","Mahal kita","ខ្ញុំស្រឡាញ់អ្នក","მიყვარხარ","Ես քեզ սիրում եմ","Nakupenda","Ngiyakuthanda","Ek het jou lief","Mo nifẹ rẹ","Mi amas vin","Aloha au iā 'oe","Ech hunn dech gär","Ik hâld fan dy","Kuyayki","Ez te hez dikim","Мен сені сүйемін","Mina armastan","Ina son ka","my penguin"];
+const PH=["I love you","Te amo","Je t'aime","Ich liebe dich","Ti amo","Eu te amo","Volim te","Ljubim te","Я тебя люблю","Я тебе кохаю","Kocham cię","Miluji tě","Ľúbim ťa","Обичам те","Σ' αγαπώ","Seni seviyorum","Ik hou van jou","Jag älskar dig","Jeg elsker deg","Minä rakastan sinua","Ég elska þig","Szeretlek","Te iubesc","Të dua","Aš tave myliu","Es tevi mīlu","Ma armastan sind","Gráim thú","Rwy'n dy garu di","Maite zaitut","T'estimo","أحبك","אני אוהב אותך","دوستت دارم","मैं तुमसे प्यार करता हूँ","আমি তোমায় ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","愛してる","사랑해","我爱你","我愛你","Anh yêu em","ฉันรักคุณ","Aku cinta kamu","Mahal kita","ខ្ញុំស្រឡាញ់អ្នក","მიყვარხარ","Ես քեզ սիրում եմ","Nakupenda","Ngiyakuthanda","Ek het jou lief","Mo nifẹ rẹ","Mi amas vin","Aloha au iā 'oe","Ech hunn dech gär","Ik hâld fan dy","Kuyayki","Ez te hez dikim","Мен сені сүйемін","Mina armastan","Ina son ka","my penguin","my penguin","my penguin"];
 const cv=document.createElement('canvas');cv.width=3072;cv.height=768;const g=cv.getContext('2d');
 const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearMipmapLinearFilter;
 function draw(){g.clearRect(0,0,3072,768);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
@@ -55,6 +55,14 @@ draw();document.fonts&&document.fonts.ready.then(draw);
 const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x050103,1);
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.05,100);
+// Soft studio lighting keeps the rose petals and sepals richly colored.
+S.add(new THREE.AmbientLight(0xffd9df,1.05));
+const keyLight=new THREE.DirectionalLight(0xffe6df,2.1);
+keyLight.position.set(-4,7,6);S.add(keyLight);
+const fillLight=new THREE.DirectionalLight(0xff668d,1.15);
+fillLight.position.set(5,3,-4);S.add(fillLight);
+const rimLight=new THREE.PointLight(0xffb3c5,1.5,18);
+rimLight.position.set(0,5,-3);S.add(rimLight);
 
 // ---- build rose: bud + bloom positions per word ----
 const rnd=Math.random,N=3600,PB=new Float32Array(N*3),PF=new Float32Array(N*3),CL=new Float32Array(N*3),aI=new Float32Array(N*4),aR=new Float32Array(N*3);
