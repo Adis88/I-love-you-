@@ -43,7 +43,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 // ====== PERSONALIZE HERE ======
 document.getElementById('sig').textContent="Happy Anniversary, my penguin!";
 // ==============================
-const PH=["I love you","Te amo","Je t'aime","Ich liebe dich","Ti amo","Eu te amo","Volim te","Ljubim te","Я тебя люблю","Я тебе кохаю","Kocham cię","Miluji tě","Ľúbim ťa","Обичам те","Σ' αγαπώ","Seni seviyorum","Ik hou van jou","Jag älskar dig","Jeg elsker deg","Minä rakastan sinua","Ég elska þig","Szeretlek","Te iubesc","Të dua","Aš tave myliu","Es tevi mīlu","Ma armastan sind","Gráim thú","Rwy'n dy garu di","Maite zaitut","T'estimo","أحبك","אני אוהב אותך","دوستت دارم","मैं तुमसे प्यार करता हूँ","আমি তোমায় ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","愛してる","사랑해","我爱你","我愛你","Anh yêu em","ฉันรักคุณ","Aku cinta kamu","Mahal kita","ខ្ញុំស្រឡាញ់អ្នក","მიყვარხარ","Ես քեզ սիրում եմ","Nakupenda","Ngiyakuthanda","Ek het jou lief","Mo nifẹ rẹ","Mi amas vin","Aloha au iā 'oe","Ech hunn dech gär","Ik hâld fan dy","Kuyayki","Ez te hez dikim","Мен сені сүйемін","Mina armastan","Ina son ka","my penguin","my penguin","my penguin"];
+const PH=["I love you","Te amo","Je t'aime","Ich liebe dich","Ti amo","Eu te amo","Volim te","Ljubim te","Я тебя люблю","Я тебе кохаю","Kocham cię","Miluji tě","Ľúbim ťa","Обичам те","Σ' αγαπώ","Seni seviyorum","Ik hou van jou","Jag älskar dig","Jeg elsker deg","Minä rakastan sinua","Ég elska þig","Szeretlek","Te iubesc","Të dua","Aš tave myliu","Es tevi mīlu","Ma armastan sind","Gráim thú","Rwy'n dy garu di","Maite zaitut","T'estimo","أحبك","אני אוהב אותך","دوستت دارم","मैं तुमसे प्यार करता हूँ","আমি তোমায় ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","愛してる","사랑해","我爱你","我愛你","Anh yêu em","ฉันรักคุณ","Aku cinta kamu","Mahal kita","ខ្ញុំស្រឡាញ់អ្នក","მიყვარხარ","Ես քեզ սիրում եմ","Nakupenda","Ngiyakuthanda","Ek het jou lief","Mo nifẹ rẹ","Mi amas vin","Aloha au iā 'oe","Ech hunn dech gär","Ik hâld fan dy","Kuyayki","Ez te hez dikim","Мен сені сүйемін","Mina armastan","Ina son ka","my penguin"];
 const cv=document.createElement('canvas');cv.width=3072;cv.height=768;const g=cv.getContext('2d');
 const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearMipmapLinearFilter;
 function draw(){g.clearRect(0,0,3072,768);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
@@ -55,14 +55,6 @@ draw();document.fonts&&document.fonts.ready.then(draw);
 const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x050103,1);
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.05,100);
-// Soft studio lighting keeps the rose petals and sepals richly colored.
-S.add(new THREE.AmbientLight(0xffd9df,1.05));
-const keyLight=new THREE.DirectionalLight(0xffe6df,2.1);
-keyLight.position.set(-4,7,6);S.add(keyLight);
-const fillLight=new THREE.DirectionalLight(0xff668d,1.15);
-fillLight.position.set(5,3,-4);S.add(fillLight);
-const rimLight=new THREE.PointLight(0xffb3c5,1.5,18);
-rimLight.position.set(0,5,-3);S.add(rimLight);
 
 // ---- build rose: bud + bloom positions per word ----
 const rnd=Math.random,N=3600,PB=new Float32Array(N*3),PF=new Float32Array(N*3),CL=new Float32Array(N*3),aI=new Float32Array(N*4),aR=new Float32Array(N*3);
@@ -110,73 +102,6 @@ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{
  fragmentShader:`uniform sampler2D map;varying vec2 vUv;varying vec3 vC;
  void main(){vec4 t=texture2D(map,vUv);if(t.a<.08)discard;float l=dot(t.rgb,vec3(.299,.587,.114));
   gl_FragColor=vec4(mix(vec3(.05,.01,.02),vC*1.22,smoothstep(.16,.68,l)),t.a*.95);}`});
-
-/* Realistic rose underneath the language-text petals.
-   The original word-petals remain untouched and readable. */
-const roseDetail=new THREE.Group();
-const petalMats=[
- new THREE.MeshPhysicalMaterial({color:0x9e1234,roughness:.52,clearcoat:.22,side:THREE.DoubleSide}),
- new THREE.MeshPhysicalMaterial({color:0xc51e48,roughness:.48,clearcoat:.25,side:THREE.DoubleSide}),
- new THREE.MeshPhysicalMaterial({color:0xe64b68,roughness:.43,clearcoat:.3,side:THREE.DoubleSide}),
- new THREE.MeshPhysicalMaterial({color:0xf07888,roughness:.4,clearcoat:.32,side:THREE.DoubleSide})
-];
-function makePetal(len,wid,curl){
- const verts=[],uvs=[],idx=[],U=22,V=14;
- for(let a=0;a<=U;a++){
-  const u=a/U;
-  const width=wid*Math.pow(Math.sin(Math.PI*(.06+u*.88)),.72)*(0.28+.72*u);
-  for(let b=0;b<=V;b++){
-   const v=b/V*2-1;
-   const x=v*width;
-   const y=.12+Math.sin(u*Math.PI)*.34+Math.pow(Math.abs(v),2)*.13+Math.pow(u,2)*curl;
-   const z=u*len;
-   verts.push(x,y,z);uvs.push(b/V,u);
-  }
- }
- for(let a=0;a<U;a++)for(let b=0;b<V;b++){
-  const q=a*(V+1)+b,n=q+V+1;idx.push(q,n,q+1,n,n+1,q+1);
- }
- const g=new THREE.BufferGeometry();
- g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
- g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(idx);g.computeVertexNormals();return g;
-}
-const petalGeo=[
- makePetal(2.15,.66,.08),makePetal(2.75,.88,.12),
- makePetal(3.2,1.02,.18),makePetal(3.45,1.12,.22)
-];
-function addPetal(layer,index,count){
- const angle=index/count*Math.PI*2+layer*.47;
- const p=new THREE.Mesh(petalGeo[layer],petalMats[layer]);
- p.position.set(Math.cos(angle)*(.12+layer*.12),3.12-layer*.055,Math.sin(angle)*(.12+layer*.12));
- p.rotation.y=-angle;
- p.rotation.x=-.12+layer*.035;
- p.rotation.z=(Math.sin(angle*2)*.11)+(layer===3?-.1:.04);
- roseDetail.add(p);
- // Fine central vein and two subtle branching veins catch the light.
- const points=[];
- for(let j=0;j<=12;j++){const u=j/12;points.push(new THREE.Vector3(0,.145+Math.sin(u*Math.PI)*.34+u*u*(layer*.04+.08),u*[2.15,2.75,3.2,3.45][layer]));}
- const vein=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),18,.012,5,false),
-  new THREE.MeshBasicMaterial({color:layer<2?0xf08a9b:0xffb1b8,transparent:true,opacity:.27}));
- vein.position.copy(p.position);vein.rotation.copy(p.rotation);roseDetail.add(vein);
-}
-[0,1,2,3].forEach(layer=>{
- const count=[7,9,11,13][layer];
- for(let i=0;i<count;i++)addPetal(layer,i,count);
-});
-// A curled inner rose core gives the bloom a natural, layered centre.
-const core=new THREE.Group();core.position.set(0,3.22,0);roseDetail.add(core);
-for(let i=0;i<8;i++){
- const a=i/8*Math.PI*2,petal=new THREE.Mesh(makePetal(.78,.28,.05),
-  new THREE.MeshPhysicalMaterial({color:i%2?0x9f1737:0xc52b4d,roughness:.4,clearcoat:.35,side:THREE.DoubleSide}));
- petal.position.set(Math.cos(a)*.12,.04,Math.sin(a)*.12);petal.rotation.y=-a;petal.rotation.x=-.18;core.add(petal);
-}
-const calyxMat=new THREE.MeshStandardMaterial({color:0x245d43,roughness:.78,side:THREE.DoubleSide});
-for(let i=0;i<6;i++){
- const a=i/6*Math.PI*2,leaf=new THREE.Mesh(new THREE.ConeGeometry(.22,.9,7),calyxMat);
- leaf.position.set(Math.cos(a)*.35,2.75,Math.sin(a)*.35);leaf.rotation.z=Math.PI*.5;leaf.rotation.y=-a;roseDetail.add(leaf);
-}
-S.add(roseDetail);
-
 const mesh=new THREE.Mesh(geo,mat);mesh.frustumCulled=false;S.add(mesh);
 const dg=new THREE.BufferGeometry(),dp=[];for(let i=0;i<300;i++)dp.push((rnd()-.5)*14,(rnd()-.5)*10,(rnd()-.5)*14);
 dg.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));
@@ -195,7 +120,6 @@ function frame(now){
  if(t<27){cp.lerpVectors(a[1],b[1],f);cl.lerpVectors(a[2],b[2],f);C.position.copy(cp);C.lookAt(cl);}
  else{if(!touched)yaw+=dt*.1;const ty=.3-1.1*sm(Math.min(1,Math.max(0,(dist-2)/4.4))),cpt=Math.cos(pitch);
   C.position.set(dist*Math.sin(yaw)*cpt,ty+dist*Math.sin(pitch),dist*Math.cos(yaw)*cpt);C.lookAt(0,ty,0);}
- roseDetail.scale.setScalar(.001+Math.min(1,Math.max(0,(t-5)/3.2))*.999);
  mat.uniforms.uF.value=Math.min(1,t/4.5);mat.uniforms.uB.value=sm(Math.min(1,Math.max(0,(t-5)/3.5)));mat.uniforms.uT.value=t;
  mesh.rotation.y=Math.min(t,27)*.05;
  $('s').textContent=Math.floor(14450+7736*Math.min(1,t/7)).toLocaleString();$('l').textContent=117;
