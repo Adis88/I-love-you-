@@ -29,9 +29,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #intro p{color:var(--dim);font-size:21px;margin:0 0 1.8em}
 #go{background:none;border:1px solid #e58aa5;color:#f4dfe6;padding:12px 44px;border-radius:30px;font:20px 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
 </style></head><body>
+<audio id="bgMusic" src="Massive%20Attack%20-%20Angel%20(Lyrics).mp3" preload="auto" loop></audio>
 <canvas id="c"></canvas><div class="vg"></div>
 <div id="hud">sentences<b><span id="s">0</span> <i>/ 22,186</i></b>languages<b><span id="l">0</span> <i>/ 117</i></b></div>
-<button id="re">replay</button>
+<button id="re">replay</button><button id="musicToggle" type="button" aria-label="Pause background music">♫ music on</button>
 <div id="leg"><span>bud</span><span>stem</span><span>bloom</span><span>quote</span></div><div id="bar"></div>
 <div id="intro"><div><h1>For my love</h1><p>I made you something.</p><button id="go">Open</button></div></div>
 <div id="cap"><p>Love has no language,<br>yet every language knows how to express it.</p><hr><p>In every language, in every lifetime,<br>it's still you!</p><h2 id="sig" style="margin-top:16px"></h2><div id="hint">drag to turn · pinch or scroll to zoom in on every word</div></div>
@@ -135,7 +136,39 @@ cvs.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!free())return;to
  P.set(e.pointerId,[e.clientX,e.clientY]);
  if(P.size==2){const[p,q]=[...P.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pd)dist=zc(dist*pd/d);pd=d;}});
 cvs.addEventListener('wheel',e=>{if(!free())return;e.preventDefault();touched=true;dist=zc(dist*Math.exp(e.deltaY*.0015))},{passive:false});
+const bgMusic=$('bgMusic'),musicToggle=$('musicToggle');
+bgMusic.volume=0;
+let musicFadeFrame=0;
+function fadeMusicTo(target){
+ cancelAnimationFrame(musicFadeFrame);
+ const from=bgMusic.volume,start=performance.now(),duration=2600;
+ function step(now){
+  const p=Math.min(1,(now-start)/duration);
+  bgMusic.volume=Math.max(0,Math.min(1,from+(target-from)*p));
+  if(p<1)musicFadeFrame=requestAnimationFrame(step);
+ }
+ musicFadeFrame=requestAnimationFrame(step);
+}
+function updateMusicButton(){
+ const playing=!bgMusic.paused;
+ musicToggle.textContent=playing?'♫ music on':'♫ music off';
+ musicToggle.setAttribute('aria-label',playing?'Pause background music':'Play background music');
+}
+musicToggle.onclick=async()=>{
+ if(bgMusic.paused){
+  try{bgMusic.volume=0;await bgMusic.play();fadeMusicTo(.72)}catch(e){}
+ }else{
+  fadeMusicTo(0);
+  setTimeout(()=>bgMusic.pause(),2700);
+ }
+ updateMusicButton();
+};
+bgMusic.addEventListener('play',updateMusicButton);
+bgMusic.addEventListener('pause',updateMusicButton);
 $('re').onclick=()=>{t0=performance.now();yaw=0;pitch=0;dist=6.4;touched=false};
-$('go').onclick=()=>{started=true;t0=performance.now();$('intro').classList.add('off')};
+$('go').onclick=async()=>{
+ started=true;t0=performance.now();$('intro').classList.add('off');
+ try{bgMusic.volume=0;await bgMusic.play();fadeMusicTo(.72)}catch(e){musicToggle.textContent='♫ tap for music'}
+};
 requestAnimationFrame(frame);
 </script></body></html>
